@@ -602,17 +602,11 @@
     el.className = 'vlabel' + (cls ? ' ' + cls : '');
     el.textContent = text;
     stage.appendChild(el);
-    labels.push({ el: el, parent: parent, pos: new T.Vector3(pos[0], pos[1], pos[2]), anchor: cls === 'vlabel--tag' ? 'tag' : 'c' });
+    labels.push({ el: el, parent: parent, pos: new T.Vector3(pos[0], pos[1], pos[2]) });
   }
   addLabel('4,300 mm', car, [0, 0, CAR_DIMS.zL + 0.02]);
   addLabel('2,700 mm', car, [0, 0, CAR_DIMS.zW + 0.02], 'vlabel--opt');
   addLabel('1,700 mm', car, [CAR_DIMS.xH, ROOF * 0.5, 0]);
-    addLabel('Vehicles',   car,      [2.7, 0.9, 0],    'vlabel--tag');
-  addLabel('Industry',   factory,  [0, 2.35, 0],    'vlabel--tag');
-  addLabel('Simulation', robot,    [0, 1.5, 0],    'vlabel--tag');
-  addLabel('Maths',      plot,     [0, PH + 0.35, 0], 'vlabel--tag');
-  addLabel('XR',         scene,    [1.9, 0.9, 4.3], 'vlabel--tag');
-  addLabel('Games',      pad,      [0, 0.95, 0],    'vlabel--tag');
 
   /* ── sizing, camera, render loop ───────────────────── */
   var W = 1, Hh = 1;
@@ -671,8 +665,7 @@
       L.parent.localToWorld(tmp);
       tmp.project(camera);
       var px = (tmp.x * 0.5 + 0.5) * W, py = (-tmp.y * 0.5 + 0.5) * Hh;
-      L.el.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) ' +
-        (L.anchor === 'tag' ? 'translate(-50%,-100%)' : 'translate(-50%,-50%)');
+      L.el.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) translate(-50%,-50%)';
     }
   }
 

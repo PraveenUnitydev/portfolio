@@ -172,12 +172,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.1
 .is-ready .vlabel { opacity: 1; }
 @media (max-width: 599px) {
   .vlabel { font-size: .62rem; padding: 2px 4px; }
-  .vlabel--tag { font-size: .64rem; padding: 2px 5px 3px; }
   .vlabel--opt { display: none; }
-}
-.vlabel--tag {
-  font-family: var(--body); font-size: .72rem; font-weight: 500; letter-spacing: .01em;
-  color: var(--ink); background: var(--sheet); border: 1px solid var(--ink); padding: 3px 7px 4px;
 }
 
 /* title block: hero and experience */
