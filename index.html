@@ -12,7 +12,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d1b2e'/%3E%3Cpath d='M8 24H25' stroke='%23e5484d' stroke-width='3'/%3E%3Cpath d='M8 24V7' stroke='%233fb96f' stroke-width='3'/%3E%3Cpath d='M8 24L20 13' stroke='%236b8cff' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=23">
+  <link rel="stylesheet" href="css/style.css?v=25">
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
@@ -29,7 +29,6 @@
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#work">Work</a>
-      <a href="#approach">Approach</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
@@ -42,7 +41,6 @@
 
   <div class="drawer" id="drawer" hidden>
     <a href="#work">Work</a>
-    <a href="#approach">Approach</a>
     <a href="#skills">Skills</a>
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
@@ -82,7 +80,7 @@
       <header class="dim">
         <div class="dim-rule"><span>7 projects</span></div>
         <h2 id="work-title">Selected work</h2>
-        <p>Enterprise projects for automotive, manufacturing, training and education clients. Each sheet lists who it was for, what it was built with and what changed.</p>
+        <p>Enterprise projects for automotive, manufacturing, training and education clients.</p>
       </header>
 
       <div class="sheets">
@@ -93,12 +91,12 @@
             <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <rect class="f" x="24" y="24" width="432" height="222"/>
               <g class="l">
-                <rect x="48" y="48" width="84" height="48"/><path class="f" d="M48 48L132 96M132 48L48 96"/>
-                <rect x="48" y="174" width="84" height="48"/><path class="f" d="M48 174L132 222M132 174L48 222"/>
-                <rect x="190" y="38" width="70" height="46"/><path class="f" d="M190 38L260 84M260 38L190 84"/>
-                <rect x="190" y="194" width="70" height="32"/><path class="f" d="M190 194L260 226M260 194L190 226"/>
-                <rect x="350" y="48" width="84" height="48"/><path class="f" d="M350 48L434 96M434 48L350 96"/>
-                <rect x="350" y="174" width="84" height="48"/><path class="f" d="M350 174L434 222M434 174L350 222"/>
+                <rect x="48" y="48" width="84" height="48"/><rect class="f" x="55" y="55" width="70" height="34"/><circle cx="90" cy="72" r="11"/>
+                <rect x="48" y="174" width="84" height="48"/><rect class="f" x="55" y="181" width="70" height="34"/><circle cx="90" cy="198" r="11"/>
+                <rect x="190" y="38" width="70" height="46"/><rect class="f" x="197" y="45" width="56" height="32"/><circle cx="225" cy="61" r="11"/>
+                <rect x="190" y="194" width="70" height="32"/><rect class="f" x="197" y="201" width="56" height="18"/><circle cx="225" cy="210" r="10"/>
+                <rect x="350" y="48" width="84" height="48"/><rect class="f" x="357" y="55" width="70" height="34"/><circle cx="392" cy="72" r="11"/>
+                <rect x="350" y="174" width="84" height="48"/><rect class="f" x="357" y="181" width="70" height="34"/><circle cx="392" cy="198" r="11"/>
               </g>
               <circle class="f dash" cx="240" cy="135" r="104"/>
               <path class="arm" d="M240 135L290 104L338 128"/>
@@ -322,13 +320,13 @@
       </div>
 
       <div class="games">
-        <h3>Games from REDCHEESE Games</h3>
-        <p class="games-intro">My own studio, since 2018. Five games built end to end across mobile, PC and web.</p>
+        <h3>Games from my own studio</h3>
+        <p class="games-intro">REDCHEESE Games, since 2018. Built end to end across mobile, PC and web.</p>
         <ul>
           <li>
             <h4>SUMO SLAM</h4>
             <p>Online multiplayer physics party game with room codes.</p>
-            <span>Demo on itch.io</span>
+            <span>In development, demo on itch.io</span>
           </li>
           <li>
             <h4>Lights Out</h4>
@@ -347,43 +345,6 @@
           </li>
         </ul>
       </div>
-    </section>
-
-    <!-- ───────────── APPROACH ───────────── -->
-    <section class="section" id="approach" aria-labelledby="approach-title">
-      <header class="dim">
-        <div class="dim-rule"><span>5 stages</span></div>
-        <h2 id="approach-title">From CAD to headset</h2>
-        <p>Most of my projects start as engineering data. This is the path it takes to a real-time application people can use.</p>
-      </header>
-
-      <ol class="flow">
-        <li>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4L27 10V22L16 28L5 22V10Z"/><path d="M16 16L27 10M16 16L5 10M16 16V28"/></svg>
-          <h3>CAD in</h3>
-          <p>CATIA, STEP, OBJ and FBX models from design and engineering teams.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7H28L19 17V26L13 22V17Z"/></svg>
-          <h3>Optimise</h3>
-          <p>Reduce geometry with Asset Transformer Toolkit (Pixyz) and keep the detail that matters.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20"/><path d="M11 13L7 16L11 19M21 13L25 16L21 19M17 11L15 21"/></svg>
-          <h3>Real-time</h3>
-          <p>Unity with URP or HDRP, custom HLSL shaders, and runtime loading through TriLib and glTF.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 11H29V21C29 23 27 24 25 24H20L17 20H15L12 24H7C5 24 3 23 3 21Z"/><circle cx="10" cy="17" r="2.5"/><circle cx="22" cy="17" r="2.5"/></svg>
-          <h3>Devices</h3>
-          <p>OpenXR, AR Foundation, ARKit and ARCore on Meta Quest, <span class="nw">Varjo XR-4</span>, Android, iOS and WebGL.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20H9L12 10L17 25L21 14L24 20H29"/></svg>
-          <h3>Live data</h3>
-          <p>WebSocket and REST feeds, dashboards and alerts for digital twins; usage analytics for AR tools.</p>
-        </li>
-      </ol>
     </section>
 
     <!-- ───────────── SKILLS ───────────── -->
@@ -420,8 +381,7 @@
             <p class="job-co">Mahindra &amp; Mahindra Ltd., Chennai</p>
           </div>
           <ul>
-            <li>Build real-time 3D visualization and assessment tools for vehicle architecture development.</li>
-            <li>Built an ergonomics measurement application used by the team's engineers.</li>
+            <li>Build real-time 3D visualization and assessment tools for vehicle architecture development, including an ergonomics measurement application used by the team's engineers.</li>
             <li>Support virtual validation and simulation with cross-functional engineering teams.</li>
           </ul>
         </article>
@@ -434,9 +394,7 @@
           </div>
           <ul>
             <li>Led the architecture and delivery of 15+ enterprise XR, AI and digital twin applications, all on schedule.</li>
-            <li>Factory Layout Visualizer for Mercedes-Benz: a digital twin with robotic path planning, 10× path accuracy and 60% less planning effort.</li>
-            <li>DaimlerXRtreme for Daimler India Commercial Vehicles: an AR sales tool with real-time 3D and analytics, 30% faster sales cycle.</li>
-            <li>InstaXR: a 3D visualization template that cut model setup from a week to under 10 seconds and raised team productivity by 70%.</li>
+            <li>Shipped Factory Layout Visualizer for Mercedes-Benz, DaimlerXRtreme for Daimler India Commercial Vehicles and InstaXR. Results are under <a href="#work">Selected work</a>.</li>
           </ul>
         </article>
 
@@ -447,7 +405,7 @@
             <p class="job-co">DIGIT7</p>
           </div>
           <ul>
-            <li>Digit Snap: a Unity synthetic data generator that turns 4–6 photos into 5,000+ AI-ready images, with 80% faster model training and 90% less manual data collection.</li>
+            <li>Built Digit Snap, a Unity synthetic data generator for training AI models (see <a href="#work">Selected work</a>).</li>
             <li>Built XR, computer vision and generative AI proofs of concept (image-to-3D, live detection overlays) with Unity, OpenCV, Python and TensorFlow.</li>
           </ul>
         </article>
@@ -460,8 +418,7 @@
           </div>
           <ul>
             <li>Delivered 15+ AR and VR solutions on Meta Quest, PC VR, Android and WebGL for ONGC, Hindustan Unilever, Indian Oil, SABIC and Sanofi, with over 95% client satisfaction.</li>
-            <li>VR firefighter training for ONGC: hazard and emergency-protocol simulations with 60% better trainee retention and engagement.</li>
-            <li>MetaKalvi: key modules of a Tamil Nadu Government-funded VR learning platform used by 10,000+ students.</li>
+            <li>Built the VR firefighter training for ONGC and key modules of MetaKalvi, a Tamil Nadu Government-funded learning platform (see <a href="#work">Selected work</a>).</li>
           </ul>
         </article>
 
@@ -524,7 +481,6 @@
 
   <footer class="foot">
     <p>© 2026 Praveen Krishna</p>
-    <p>praveenkrishna.dev</p>
     <p>XR and digital twin engineer, Chennai</p>
   </footer>
 
