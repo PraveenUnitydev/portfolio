@@ -5,7 +5,7 @@ Static site, no build step. Open `index.html` or run `python START-SERVER.py` (o
 ```
 index.html          all content
 css/style.css       design tokens at the top, then components
-js/hero-scene.js   the wireframe scene in the hero: vehicle, factory, robot arm, maths surface, headset, controller (three.js, no model files)
+js/hero-scene.js    the wireframe scene in the hero: vehicle, factory, robot arm, maths surface, headset, controller (three.js, no model files)
 js/ui.js            mobile menu and current-section highlight
 js/vendor/          three.js r128, self-hosted
 fonts/              Archivo, IBM Plex Sans, IBM Plex Mono (self-hosted)
