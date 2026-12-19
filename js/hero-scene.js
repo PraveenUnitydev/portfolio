@@ -597,16 +597,25 @@
 
   /* ── HTML labels projected from 3D ─────────────────── */
   var labels = [];
-  function addLabel(text, parent, pos, cls) {
+  function addLabel(mm, parent, pos, cls) {
     var el = document.createElement('span');
     el.className = 'vlabel' + (cls ? ' ' + cls : '');
-    el.textContent = text;
     stage.appendChild(el);
-    labels.push({ el: el, parent: parent, pos: new T.Vector3(pos[0], pos[1], pos[2]) });
+    labels.push({ el: el, mm: mm, parent: parent, pos: new T.Vector3(pos[0], pos[1], pos[2]) });
   }
-  addLabel('4,300 mm', car, [0, 0, CAR_DIMS.zL + 0.02]);
-  addLabel('2,700 mm', car, [0, 0, CAR_DIMS.zW + 0.02], 'vlabel--opt');
-  addLabel('1,700 mm', car, [CAR_DIMS.xH, ROOF * 0.5, 0]);
+  addLabel(4300, car, [0, 0, CAR_DIMS.zL + 0.02]);
+  addLabel(2700, car, [0, 0, CAR_DIMS.zW + 0.02], 'vlabel--opt');
+  addLabel(1700, car, [CAR_DIMS.xH, ROOF * 0.5, 0]);
+
+  /* The dimension numbers follow the page language: 4,300 / 4.300 / 4 300. */
+  function setLabelLocale(lang) {
+    var loc = lang === 'zh' ? 'zh-CN' : (lang || 'en');
+    var nf;
+    try { nf = new Intl.NumberFormat(loc); } catch (e) { nf = new Intl.NumberFormat('en'); }
+    for (var i = 0; i < labels.length; i++) labels[i].el.textContent = nf.format(labels[i].mm) + ' mm';
+  }
+  setLabelLocale(window.__pkLang || 'en');
+  document.addEventListener('pk:lang', function (e) { setLabelLocale(e.detail.lang); });
 
   /* ── sizing, camera, render loop ───────────────────── */
   var W = 1, Hh = 1;
@@ -620,8 +629,9 @@
   }
 
   var target = new T.Vector3(0.1, -0.1, -0.1);
-  var pointer = 0;         // eased value the camera uses
-  var pointerTarget = 0;   // where the cursor or finger actually is, -1 to 1
+  var LOOK_MAX = 0.22;     // how far the view can turn either way, in radians
+  var look = 0;            // eased turn the camera actually uses
+  var lookTarget = 0;      // set by the cursor or a drag; stays put when the pointer leaves
   var tmp = new T.Vector3();
   var T0 = 3.2;
   var clock = T0;          // animation time in seconds; only advances while drawing
@@ -638,11 +648,11 @@
     lastNow = now;
     if (!reduceMotion) clock += dt;
     var t = clock;
-    // Ease toward the pointer so entering, moving and leaving never snaps.
-    pointer += (pointerTarget - pointer) * (1 - Math.exp(-dt * 3));
+    // Ease toward the target so moving the pointer never snaps.
+    look += (lookTarget - look) * (1 - Math.exp(-dt * 4));
     var aspect = W / Hh;
     var dist = Math.max(24 / Math.max(0.95, aspect), 17.4);
-    var az = 0.62 + (reduceMotion ? 0 : Math.sin(t * 0.17) * 0.08) + pointer * 0.1;
+    var az = 0.62 + (reduceMotion ? 0 : Math.sin(t * 0.17) * 0.08) + look;
     var el = 0.5;
     camera.position.set(
       target.x + dist * Math.cos(el) * Math.sin(az),
@@ -699,15 +709,27 @@
   }
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
   window.addEventListener('resize', resize);
+  // Turning the view: moving the mouse across the scene turns it, and so does
+  // dragging sideways on a touch screen. Where it stops is where it stays, so
+  // nothing resets when the pointer leaves.
   if (!reduceMotion) {
+    var drag = null;
+    function clampLook(v) { return Math.max(-LOOK_MAX, Math.min(LOOK_MAX, v)); }
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'touch') return;
+      drag = { id: e.pointerId, x: e.clientX, base: lookTarget };
+    });
     stage.addEventListener('pointermove', function (e) {
       var r = stage.getBoundingClientRect();
-      pointerTarget = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      if (e.pointerType === 'touch') {
+        if (drag && drag.id === e.pointerId) lookTarget = clampLook(drag.base + ((e.clientX - drag.x) / r.width) * 2 * LOOK_MAX);
+      } else {
+        lookTarget = clampLook((((e.clientX - r.left) / r.width) * 2 - 1) * LOOK_MAX);
+      }
     });
-    var release = function () { pointerTarget = 0; };
-    stage.addEventListener('pointerleave', release);
-    stage.addEventListener('pointercancel', release);
-    stage.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') release(); });
+    function endDrag(e) { if (drag && drag.id === e.pointerId) drag = null; }
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
   }
 
   resize();

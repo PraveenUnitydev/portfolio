@@ -9,41 +9,84 @@
   <meta property="og:title" content="Praveen Krishna — XR and digital twin engineer">
   <meta property="og:description" content="Real-time 3D software for vehicle engineering, factories and training.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d1b2e'/%3E%3Cpath d='M8 24H25' stroke='%23e5484d' stroke-width='3'/%3E%3Cpath d='M8 24V7' stroke='%233fb96f' stroke-width='3'/%3E%3Cpath d='M8 24L20 13' stroke='%236b8cff' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=25">
+  <script>
+    /* Pick the language before first paint so the page doesn't flash in English. */
+    (function () {
+      var ok = { en: 1, de: 1, ja: 1, zh: 1, fr: 1 }, lang = '';
+      try {
+        var q = /[?&]lang=([a-z]{2})/i.exec(location.search);
+        if (q && ok[q[1].toLowerCase()]) lang = q[1].toLowerCase();
+        if (!lang) { var saved = localStorage.getItem('pk-lang'); if (saved && ok[saved]) lang = saved; }
+      } catch (e) {}
+      if (!lang) {
+        var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+        for (var i = 0; i < prefs.length && !lang; i++) {
+          var t = String(prefs[i]).toLowerCase(), b = t.slice(0, 2);
+          if (b === 'zh') { if (!/^zh-(tw|hk|mo|hant)/.test(t)) lang = 'zh'; }
+          else if (ok[b]) lang = b;
+        }
+      }
+      lang = lang || 'en';
+      window.__pkLang = lang;
+      var h = document.documentElement;
+      h.lang = lang === 'zh' ? 'zh-Hans' : lang;
+      if (lang !== 'en') { h.className += ' i18n-pending'; setTimeout(function () { h.className = h.className.replace(' i18n-pending', ''); }, 2500); }
+    }());
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=26">
 </head>
 <body>
-  <a class="skip" href="#work">Skip to work</a>
+  <a class="skip" href="#work" data-i18n="skip">Skip to work</a>
 
   <!-- ───────────── NAV ───────────── -->
   <header class="nav" id="nav">
-    <a class="brand" href="#top" aria-label="Praveen Krishna, home">
-      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
-        <path d="M5 23H25" stroke="#c8281d" stroke-width="2.4"/>
-        <path d="M5 23V4" stroke="#2f8f56" stroke-width="2.4"/>
-        <path d="M5 23L18 11" stroke="#2b57c9" stroke-width="2.4"/>
+    <a class="brand" href="#top" aria-label="Praveen Krishna, home" data-i18n-attr="aria-label:brand.aria">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="5" fill="#0d1b2e"/>
+        <g fill="none" stroke="#f6f8fa" stroke-width="2.6">
+          <path d="M7 23.6V7.6H11.2A4.1 4.1 0 0 1 11.2 15.8H7"/>
+          <path d="M19.4 7.6V23.6"/>
+          <path d="M19.8 15.6L25.8 7.6M19.8 15.6L25.8 23.6"/>
+        </g>
+        <path d="M6.2 27.7H25.8" stroke="#e5484d" stroke-width="1.7"/>
       </svg>
       <span>Praveen Krishna</span>
     </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
+    <nav class="nav-links" aria-label="Primary" data-i18n-attr="aria-label:nav.aria">
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#experience" data-i18n="nav.exp">Experience</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
-    <p class="status"><span class="status-dot" aria-hidden="true"></span>Available</p>
-    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu">
+    <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="status">Available</span></p>
+    <div class="lang" id="lang">
+      <button class="lang-btn" id="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list" aria-label="Language" data-i18n-attr="aria-label:lang.aria">
+        <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12H21M12 3C9 6 9 18 12 21M12 3C15 6 15 18 12 21"/></svg>
+        <span class="lang-cur" id="lang-cur">EN</span>
+        <svg class="lang-caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1L5 5L9 1"/></svg>
+      </button>
+      <ul class="lang-list" id="lang-list" hidden>
+        <li><button type="button" lang="en" data-lang="en">English</button></li>
+        <li><button type="button" lang="de" data-lang="de">Deutsch</button></li>
+        <li><button type="button" lang="ja" data-lang="ja">日本語</button></li>
+        <li><button type="button" lang="zh-Hans" data-lang="zh">中文</button></li>
+        <li><button type="button" lang="fr" data-lang="fr">Français</button></li>
+      </ul>
+    </div>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu" data-i18n-attr="aria-label:menu.aria">
       <span></span><span></span>
     </button>
   </header>
 
   <div class="drawer" id="drawer" hidden>
-    <a href="#work">Work</a>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
+    <a href="#work" data-i18n="nav.work">Work</a>
+    <a href="#skills" data-i18n="nav.skills">Skills</a>
+    <a href="#experience" data-i18n="nav.exp">Experience</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
   </div>
 
   <main id="top">
@@ -53,41 +96,41 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title"><span>Praveen</span> <span>Krishna</span></h1>
-          <p class="hero-lede">I build real-time 3D software for vehicle engineering, factories and training. It starts as CAD or sensor data and ends up running on a headset, a phone or a browser.</p>
+          <p class="hero-lede" data-i18n="hero.lede">I build real-time 3D software for vehicle engineering, factories and training. It starts as CAD or sensor data and ends up running on a headset, a phone or a browser.</p>
           <div class="hero-cta">
-            <a class="btn btn-solid" href="#work">See my work</a>
-            <a class="btn btn-line" href="#contact">Get in touch</a>
+            <a class="btn btn-solid" href="#work" data-i18n="hero.cta1">See my work</a>
+            <a class="btn btn-line" href="#contact" data-i18n="hero.cta2">Get in touch</a>
           </div>
         </div>
 
         <figure class="stage-wrap">
-          <div class="stage" id="stage" role="img" aria-label="A wireframe drafting-table scene: a vehicle with dimensions, a factory with a turning gear, a robot arm tracing a path, a plotted surface, a VR headset and a game controller">
+          <div class="stage" id="stage" data-i18n-attr="aria-label:hero.stage" role="img" aria-label="A wireframe drafting-table scene: a vehicle with dimensions, a factory with a turning gear, a robot arm tracing a path, a plotted surface, a VR headset and a game controller">
             <canvas id="scene3d" aria-hidden="true"></canvas>
           </div>
         </figure>
       </div>
 
       <dl class="titleblock">
-        <div><dt>Based in</dt><dd>Chennai, India</dd></div>
-        <div><dt>Now</dt><dd>Senior Engineer, Advanced Vehicle Architecture, Mahindra &amp; Mahindra</dd></div>
-        <div><dt>Experience</dt><dd>6+ years in XR and real-time 3D</dd></div>
-        <div><dt>Delivered</dt><dd>15+ enterprise XR and digital twin apps</dd></div>
+        <div><dt data-i18n="tb.based">Based in</dt><dd data-i18n="tb.basedv">Chennai, India</dd></div>
+        <div><dt data-i18n="tb.now">Now</dt><dd data-i18n="tb.nowv">Senior Engineer, Advanced Vehicle Architecture, Mahindra &amp; Mahindra</dd></div>
+        <div><dt data-i18n="tb.exp">Experience</dt><dd data-i18n="tb.expv">6+ years in XR and real-time 3D</dd></div>
+        <div><dt data-i18n="tb.del">Delivered</dt><dd data-i18n="tb.delv">15+ enterprise XR and digital twin apps</dd></div>
       </dl>
     </section>
 
     <!-- ───────────── WORK ───────────── -->
     <section class="section" id="work" aria-labelledby="work-title">
       <header class="dim">
-        <div class="dim-rule"><span>7 projects</span></div>
-        <h2 id="work-title">Selected work</h2>
-        <p>Enterprise projects for automotive, manufacturing, training and education clients.</p>
+        <div class="dim-rule"><span data-i18n="work.rule">7 projects</span></div>
+        <h2 id="work-title" data-i18n="work.h">Selected work</h2>
+        <p data-i18n="work.p">Enterprise projects for automotive, manufacturing, training and education clients.</p>
       </header>
 
       <div class="sheets">
 
         <!-- Factory Layout Visualizer -->
         <article class="sheet sheet--7">
-          <div class="art" role="img" aria-label="Top-down factory plan with machines, a robot arm and a planned path">
+          <div class="art" role="img" aria-label="Top-down factory plan with machines, a robot arm and a planned path" data-i18n-attr="aria-label:p1.art">
             <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <rect class="f" x="24" y="24" width="432" height="222"/>
               <g class="l">
@@ -108,18 +151,18 @@
           </div>
           <div class="sheet-body">
             <h3>Factory Layout Visualizer</h3>
-            <p>A digital twin of a factory floor with robotic path planning, so engineers can test layouts and robot movement before anything is installed.</p>
+            <p data-i18n="p1.p">A digital twin of a factory floor with robotic path planning, so engineers can test layouts and robot movement before anything is installed.</p>
           </div>
           <dl class="tb">
-            <div><dt>For</dt><dd>Mercedes-Benz</dd></div>
-            <div><dt>Built with</dt><dd>Unity, robotic path planning</dd></div>
-            <div><dt>Result</dt><dd><b>10×</b> path accuracy, <b>60%</b> less planning effort</dd></div>
+            <div><dt data-i18n="tb.for">For</dt><dd>Mercedes-Benz</dd></div>
+            <div><dt data-i18n="tb.built">Built with</dt><dd data-i18n="p1.built">Unity, robotic path planning</dd></div>
+            <div><dt data-i18n="tb.result">Result</dt><dd data-i18n="p1.res"><b>10×</b> path accuracy, <b>60%</b> less planning effort</dd></div>
           </dl>
         </article>
 
         <!-- DaimlerXRtreme -->
         <article class="sheet sheet--5">
-          <div class="art" role="img" aria-label="Side view of a truck with augmented-reality corner brackets and an analytics panel">
+          <div class="art" role="img" aria-label="Side view of a truck with augmented-reality corner brackets and an analytics panel" data-i18n-attr="aria-label:p2.art">
             <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <path class="f" d="M24 224H456"/>
               <g class="l">
@@ -145,18 +188,18 @@
           </div>
           <div class="sheet-body">
             <h3>DaimlerXRtreme</h3>
-            <p>An augmented-reality sales tool that shows commercial vehicles in real-time 3D and records how buyers use it.</p>
+            <p data-i18n="p2.p">An augmented-reality sales tool that shows commercial vehicles in real-time 3D and records how buyers use it.</p>
           </div>
           <dl class="tb">
-            <div><dt>For</dt><dd>Daimler India Commercial Vehicles</dd></div>
-            <div><dt>Built with</dt><dd>Unity, AR Foundation</dd></div>
-            <div><dt>Result</dt><dd><b>30%</b> faster sales cycle</dd></div>
+            <div><dt data-i18n="tb.for">For</dt><dd>Daimler India Commercial Vehicles</dd></div>
+            <div><dt data-i18n="tb.built">Built with</dt><dd>Unity, AR Foundation</dd></div>
+            <div><dt data-i18n="tb.result">Result</dt><dd data-i18n="p2.res"><b>30%</b> faster sales cycle</dd></div>
           </dl>
         </article>
 
         <!-- VR Firefighter Training -->
         <article class="sheet sheet--4">
-          <div class="art" role="img" aria-label="A virtual-reality headset facing a flame, with its field of view drawn as dashed lines">
+          <div class="art" role="img" aria-label="A virtual-reality headset facing a flame, with its field of view drawn as dashed lines" data-i18n-attr="aria-label:p3.art">
             <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <path class="f" d="M24 222H456"/>
               <path class="f dash" d="M190 128L352 56M190 140L352 212"/>
@@ -175,19 +218,19 @@
             </svg>
           </div>
           <div class="sheet-body">
-            <h3>VR firefighter training</h3>
-            <p>Hazard and emergency-protocol simulations for firefighter training, on Meta Quest and PC VR.</p>
+            <h3 data-i18n="p3.h">VR firefighter training</h3>
+            <p data-i18n="p3.p">Hazard and emergency-protocol simulations for firefighter training, on Meta Quest and PC VR.</p>
           </div>
           <dl class="tb">
-            <div><dt>For</dt><dd>ONGC</dd></div>
-            <div><dt>Built with</dt><dd>Unity, Meta Quest, PC VR</dd></div>
-            <div><dt>Result</dt><dd><b>60%</b> better trainee retention and engagement</dd></div>
+            <div><dt data-i18n="tb.for">For</dt><dd>ONGC</dd></div>
+            <div><dt data-i18n="tb.built">Built with</dt><dd>Unity, Meta Quest, PC VR</dd></div>
+            <div><dt data-i18n="tb.result">Result</dt><dd data-i18n="p3.res"><b>60%</b> better trainee retention and engagement</dd></div>
           </dl>
         </article>
 
         <!-- Air Digital Twin -->
         <article class="sheet sheet--4">
-          <div class="art" role="img" aria-label="A monitoring dashboard with indicator tiles, a trend chart crossing a limit line, and an alert list">
+          <div class="art" role="img" aria-label="A monitoring dashboard with indicator tiles, a trend chart crossing a limit line, and an alert list" data-i18n-attr="aria-label:p4.art">
             <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <g class="l">
                 <rect x="32" y="28" width="124" height="44"/><rect x="178" y="28" width="124" height="44"/><rect x="324" y="28" width="124" height="44"/>
@@ -211,18 +254,18 @@
           </div>
           <div class="sheet-body">
             <h3>Air Digital Twin</h3>
-            <p>Monitors machinery and room sensors (temperature, vibration, energy) against set limits, with trend charts, KPI cards and a live alert feed.</p>
+            <p data-i18n="p4.p">Monitors machinery and room sensors (temperature, vibration, energy) against set limits, with trend charts, KPI cards and a live alert feed.</p>
           </div>
           <dl class="tb">
-            <div><dt>For</dt><dd>Client project, delivered</dd></div>
-            <div><dt>Built with</dt><dd>Unity, WebSocket, REST</dd></div>
-            <div><dt>Result</dt><dd>Live alerts when readings pass their limits</dd></div>
+            <div><dt data-i18n="tb.for">For</dt><dd data-i18n="p4.for">Client project, delivered</dd></div>
+            <div><dt data-i18n="tb.built">Built with</dt><dd>Unity, WebSocket, REST</dd></div>
+            <div><dt data-i18n="tb.result">Result</dt><dd data-i18n="p4.res">Live alerts when readings pass their limits</dd></div>
           </dl>
         </article>
 
         <!-- Digit Snap -->
         <article class="sheet sheet--4">
-          <div class="art" role="img" aria-label="One source photo fanning out into a grid of varied synthetic images">
+          <div class="art" role="img" aria-label="One source photo fanning out into a grid of varied synthetic images" data-i18n-attr="aria-label:p5.art">
             <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <defs>
                 <g id="obj"><rect x="-9" y="-9" width="18" height="18"/><path class="f" d="M-9 -9L-3 -15H15L9 -9M15 -15V3L9 9"/></g>
@@ -249,18 +292,18 @@
           </div>
           <div class="sheet-body">
             <h3>Digit Snap</h3>
-            <p>A Unity synthetic data generator. Four to six photos of an object become more than 5,000 images ready for training an AI model.</p>
+            <p data-i18n="p5.p">A Unity synthetic data generator. Four to six photos of an object become more than 5,000 images ready for training an AI model.</p>
           </div>
           <dl class="tb">
-            <div><dt>For</dt><dd>DIGIT7</dd></div>
-            <div><dt>Built with</dt><dd>Unity</dd></div>
-            <div><dt>Result</dt><dd><b>80%</b> faster model training, <b>90%</b> less manual data collection</dd></div>
+            <div><dt data-i18n="tb.for">For</dt><dd>DIGIT7</dd></div>
+            <div><dt data-i18n="tb.built">Built with</dt><dd>Unity</dd></div>
+            <div><dt data-i18n="tb.result">Result</dt><dd data-i18n="p5.res"><b>80%</b> faster model training, <b>90%</b> less manual data collection</dd></div>
           </dl>
         </article>
 
         <!-- MetaKalvi -->
         <article class="sheet sheet--6">
-          <div class="art" role="img" aria-label="An atom drawn above a floor grid, standing in for a virtual science lesson">
+          <div class="art" role="img" aria-label="An atom drawn above a floor grid, standing in for a virtual science lesson" data-i18n-attr="aria-label:p6.art">
             <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <g class="f">
                 <ellipse cx="240" cy="214" rx="190" ry="34"/><ellipse cx="240" cy="214" rx="130" ry="23"/><ellipse cx="240" cy="214" rx="70" ry="12"/>
@@ -279,18 +322,18 @@
           </div>
           <div class="sheet-body">
             <h3>MetaKalvi</h3>
-            <p>Key modules of a VR learning platform funded by the Tamil Nadu Government and used in schools across the state.</p>
+            <p data-i18n="p6.p">Key modules of a VR learning platform funded by the Tamil Nadu Government and used in schools across the state.</p>
           </div>
           <dl class="tb">
-            <div><dt>For</dt><dd>Tamil Nadu Government</dd></div>
-            <div><dt>Built with</dt><dd>Unity, VR</dd></div>
-            <div><dt>Result</dt><dd>Used by <b>10,000+</b> students</dd></div>
+            <div><dt data-i18n="tb.for">For</dt><dd data-i18n="p6.for">Tamil Nadu Government</dd></div>
+            <div><dt data-i18n="tb.built">Built with</dt><dd>Unity, VR</dd></div>
+            <div><dt data-i18n="tb.result">Result</dt><dd data-i18n="p6.res">Used by <b>10,000+</b> students</dd></div>
           </dl>
         </article>
 
         <!-- InstaXR -->
         <article class="sheet sheet--6">
-          <div class="art" role="img" aria-label="An isometric 3D model beside a timer gauge showing a very short setup time">
+          <div class="art" role="img" aria-label="An isometric 3D model beside a timer gauge showing a very short setup time" data-i18n-attr="aria-label:p7.art">
             <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <g class="l">
                 <path d="M150 62L211 97V167L150 202L89 167V97Z"/>
@@ -309,39 +352,39 @@
           </div>
           <div class="sheet-body">
             <h3>InstaXR</h3>
-            <p>A 3D visualization template that cut the time to set up a new model from about a week to under ten seconds.</p>
+            <p data-i18n="p7.p">A 3D visualization template that cut the time to set up a new model from about a week to under ten seconds.</p>
           </div>
           <dl class="tb">
-            <div><dt>For</dt><dd>SatoriXR</dd></div>
-            <div><dt>Built with</dt><dd>Unity, real-time 3D</dd></div>
-            <div><dt>Result</dt><dd>A week down to <b>&lt;10 s</b>, <b>70%</b> more team productivity</dd></div>
+            <div><dt data-i18n="tb.for">For</dt><dd>SatoriXR</dd></div>
+            <div><dt data-i18n="tb.built">Built with</dt><dd data-i18n="p7.built">Unity, real-time 3D</dd></div>
+            <div><dt data-i18n="tb.result">Result</dt><dd data-i18n="p7.res">A week down to <b>&lt;10 s</b>, <b>70%</b> more team productivity</dd></div>
           </dl>
         </article>
       </div>
 
       <div class="games">
-        <h3>Games from my own studio</h3>
-        <p class="games-intro">REDCHEESE Games, since 2018. Built end to end across mobile, PC and web.</p>
+        <h3 data-i18n="games.h">Games from my own studio</h3>
+        <p class="games-intro" data-i18n="games.intro">REDCHEESE Games, since 2018. Built end to end across mobile, PC and web.</p>
         <ul>
           <li>
             <h4>SUMO SLAM</h4>
-            <p>Online multiplayer physics party game with room codes.</p>
-            <span>In development, demo on itch.io</span>
+            <p data-i18n="g1.p">Online multiplayer physics party game with room codes.</p>
+            <span data-i18n="g1.s">In development, demo on itch.io</span>
           </li>
           <li>
             <h4>Lights Out</h4>
-            <p>Party game for up to 10 Android players on local Wi-Fi, built in Unity 6 with Netcode.</p>
-            <a href="https://github.com/PraveenUnitydev/LightsOut" target="_blank" rel="noopener">Source on GitHub</a>
+            <p data-i18n="g2.p">Party game for up to 10 Android players on local Wi-Fi, built in Unity 6 with Netcode.</p>
+            <a href="https://github.com/PraveenUnitydev/LightsOut" target="_blank" rel="noopener" data-i18n="g2.a">Source on GitHub</a>
           </li>
           <li>
             <h4>Flyfar</h4>
-            <p>Mobile game with more than 5,000 downloads on Google Play.</p>
-            <span>Released</span>
+            <p data-i18n="g3.p">Mobile game with more than 5,000 downloads on Google Play.</p>
+            <span data-i18n="st.rel">Released</span>
           </li>
           <li>
             <h4>Promise</h4>
-            <p>A narrative puzzle platformer.</p>
-            <span>In development</span>
+            <p data-i18n="g4.p">A narrative puzzle platformer.</p>
+            <span data-i18n="st.dev">In development</span>
           </li>
         </ul>
       </div>
@@ -350,94 +393,94 @@
     <!-- ───────────── SKILLS ───────────── -->
     <section class="section" id="skills" aria-labelledby="skills-title">
       <header class="dim">
-        <div class="dim-rule"><span>7 groups</span></div>
-        <h2 id="skills-title">Skills</h2>
-        <p>The tools I use day to day, grouped by the job they do.</p>
+        <div class="dim-rule"><span data-i18n="sk.rule">7 groups</span></div>
+        <h2 id="skills-title" data-i18n="sk.h">Skills</h2>
+        <p data-i18n="sk.p">The tools I use day to day, grouped by the job they do.</p>
       </header>
 
       <dl class="spec">
-        <div><dt>XR</dt><dd>OpenXR, AR Foundation, ARKit, ARCore, MRTK, Vuforia, WebXR. Devices: Meta Quest, <span class="nw">Varjo XR-4</span>.</dd></div>
-        <div><dt>Real-time 3D</dt><dd>Unity (URP, HDRP), HLSL shaders, Addressables, Netcode for GameObjects, TriLib, glTF, Three.js.</dd></div>
-        <div><dt>Digital twin and simulation</dt><dd>Live sensor data over WebSocket and REST, dashboards and alerts, virtual validation, robotic path planning, synthetic data, OpenUSD.</dd></div>
-        <div><dt>CAD pipelines</dt><dd>CATIA to Unity workflows, Asset Transformer Toolkit (Pixyz), STEP, OBJ and FBX optimisation.</dd></div>
-        <div><dt>Languages</dt><dd>C#, C++, Python, JavaScript.</dd></div>
-        <div><dt>AI and vision</dt><dd>OpenCV, TensorFlow, PyTorch, LLM and vLLM integration.</dd></div>
-        <div><dt>Tools</dt><dd>Git, Jira, ClickUp, AWS, Photoshop, Illustrator.</dd></div>
+        <div><dt>XR</dt><dd data-i18n="sk1.d">OpenXR, AR Foundation, ARKit, ARCore, MRTK, Vuforia, WebXR. Devices: Meta Quest, <span class="nw">Varjo XR-4</span>.</dd></div>
+        <div><dt data-i18n="sk2.t">Real-time 3D</dt><dd data-i18n="sk2.d">Unity (URP, HDRP), HLSL shaders, Addressables, Netcode for GameObjects, TriLib, glTF, Three.js.</dd></div>
+        <div><dt data-i18n="sk3.t">Digital twin and simulation</dt><dd data-i18n="sk3.d">Live sensor data over WebSocket and REST, dashboards and alerts, virtual validation, robotic path planning, synthetic data, OpenUSD.</dd></div>
+        <div><dt data-i18n="sk4.t">CAD pipelines</dt><dd data-i18n="sk4.d">CATIA to Unity workflows, Asset Transformer Toolkit (Pixyz), STEP, OBJ and FBX optimisation.</dd></div>
+        <div><dt data-i18n="sk5.t">Languages</dt><dd>C#, C++, Python, JavaScript.</dd></div>
+        <div><dt data-i18n="sk6.t">AI and vision</dt><dd data-i18n="sk6.d">OpenCV, TensorFlow, PyTorch, LLM and vLLM integration.</dd></div>
+        <div><dt data-i18n="sk7.t">Tools</dt><dd>Git, Jira, ClickUp, AWS, Photoshop, Illustrator.</dd></div>
       </dl>
     </section>
 
     <!-- ───────────── EXPERIENCE ───────────── -->
     <section class="section" id="experience" aria-labelledby="exp-title">
       <header class="dim">
-        <div class="dim-rule"><span>2018 to now</span></div>
-        <h2 id="exp-title">Experience</h2>
+        <div class="dim-rule"><span data-i18n="ex.rule">2018 to now</span></div>
+        <h2 id="exp-title" data-i18n="ex.h">Experience</h2>
       </header>
 
       <div class="jobs">
         <article class="job">
           <div class="job-head">
-            <p class="job-date">Nov 2025 to now</p>
-            <h3>Senior Engineer, Advanced Vehicle Architecture</h3>
-            <p class="job-co">Mahindra &amp; Mahindra Ltd., Chennai</p>
+            <p class="job-date" data-i18n="j1.date">Nov 2025 to now</p>
+            <h3 data-i18n="j1.t">Senior Engineer, Advanced Vehicle Architecture</h3>
+            <p class="job-co" data-i18n="j1.co">Mahindra &amp; Mahindra Ltd., Chennai</p>
           </div>
           <ul>
-            <li>Build real-time 3D visualization and assessment tools for vehicle architecture development, including an ergonomics measurement application used by the team's engineers.</li>
-            <li>Support virtual validation and simulation with cross-functional engineering teams.</li>
+            <li data-i18n="j1.b1">Build real-time 3D visualization and assessment tools for vehicle architecture development, including an ergonomics measurement application used by the team's engineers.</li>
+            <li data-i18n="j1.b2">Support virtual validation and simulation with cross-functional engineering teams.</li>
           </ul>
         </article>
 
         <article class="job">
           <div class="job-head">
-            <p class="job-date">May 2024 to Nov 2025</p>
-            <h3>XR Developer</h3>
+            <p class="job-date" data-i18n="j2.date">May 2024 to Nov 2025</p>
+            <h3 data-i18n="j2.t">XR Developer</h3>
             <p class="job-co">SatoriXR</p>
           </div>
           <ul>
-            <li>Led the architecture and delivery of 15+ enterprise XR, AI and digital twin applications, all on schedule.</li>
-            <li>Shipped Factory Layout Visualizer for Mercedes-Benz, DaimlerXRtreme for Daimler India Commercial Vehicles and InstaXR. Results are under <a href="#work">Selected work</a>.</li>
+            <li data-i18n="j2.b1">Led the architecture and delivery of 15+ enterprise XR, AI and digital twin applications, all on schedule.</li>
+            <li data-i18n="j2.b2">Shipped Factory Layout Visualizer for Mercedes-Benz, DaimlerXRtreme for Daimler India Commercial Vehicles and InstaXR. Results are under <a href="#work">Selected work</a>.</li>
           </ul>
         </article>
 
         <article class="job">
           <div class="job-head">
-            <p class="job-date">Jan 2023 to Apr 2024</p>
-            <h3>Software Engineer L2</h3>
+            <p class="job-date" data-i18n="j3.date">Jan 2023 to Apr 2024</p>
+            <h3 data-i18n="j3.t">Software Engineer L2</h3>
             <p class="job-co">DIGIT7</p>
           </div>
           <ul>
-            <li>Built Digit Snap, a Unity synthetic data generator for training AI models (see <a href="#work">Selected work</a>).</li>
-            <li>Built XR, computer vision and generative AI proofs of concept (image-to-3D, live detection overlays) with Unity, OpenCV, Python and TensorFlow.</li>
+            <li data-i18n="j3.b1">Built Digit Snap, a Unity synthetic data generator for training AI models (see <a href="#work">Selected work</a>).</li>
+            <li data-i18n="j3.b2">Built XR, computer vision and generative AI proofs of concept (image-to-3D, live detection overlays) with Unity, OpenCV, Python and TensorFlow.</li>
           </ul>
         </article>
 
         <article class="job">
           <div class="job-head">
-            <p class="job-date">Mar 2021 to Jan 2023</p>
-            <h3>Unity Developer</h3>
+            <p class="job-date" data-i18n="j4.date">Mar 2021 to Jan 2023</p>
+            <h3 data-i18n="j4.t">Unity Developer</h3>
             <p class="job-co">Meynikara XR Technologies</p>
           </div>
           <ul>
-            <li>Delivered 15+ AR and VR solutions on Meta Quest, PC VR, Android and WebGL for ONGC, Hindustan Unilever, Indian Oil, SABIC and Sanofi, with over 95% client satisfaction.</li>
-            <li>Built the VR firefighter training for ONGC and key modules of MetaKalvi, a Tamil Nadu Government-funded learning platform (see <a href="#work">Selected work</a>).</li>
+            <li data-i18n="j4.b1">Delivered 15+ AR and VR solutions on Meta Quest, PC VR, Android and WebGL for ONGC, Hindustan Unilever, Indian Oil, SABIC and Sanofi, with over 95% client satisfaction.</li>
+            <li data-i18n="j4.b2">Built the VR firefighter training for ONGC and key modules of MetaKalvi, a Tamil Nadu Government-funded learning platform (see <a href="#work">Selected work</a>).</li>
           </ul>
         </article>
 
         <article class="job">
           <div class="job-head">
-            <p class="job-date">Mar 2018 to now</p>
-            <h3>Founder and indie game developer</h3>
+            <p class="job-date" data-i18n="j5.date">Mar 2018 to now</p>
+            <h3 data-i18n="j5.t">Founder and indie game developer</h3>
             <p class="job-co">REDCHEESE Games</p>
           </div>
           <ul>
-            <li>Built 5 games across mobile, PC and web, end to end. Flyfar reached 5,000+ Google Play downloads.</li>
-            <li>Now building SUMO SLAM and Promise, a narrative puzzle platformer.</li>
+            <li data-i18n="j5.b1">Built 5 games across mobile, PC and web, end to end. Flyfar reached 5,000+ Google Play downloads.</li>
+            <li data-i18n="j5.b2">Now building SUMO SLAM and Promise, a narrative puzzle platformer.</li>
           </ul>
         </article>
       </div>
 
       <dl class="titleblock titleblock--small">
-        <div><dt>Education</dt><dd>Bachelor of Computer Applications, AVVMSPC, 2020</dd></div>
-        <div><dt>Languages</dt><dd>Tamil (native), English (fluent)</dd></div>
+        <div><dt data-i18n="edu.t">Education</dt><dd data-i18n="edu.v">Bachelor of Computer Applications, AVVMSPC, 2020</dd></div>
+        <div><dt data-i18n="edu.lang">Languages</dt><dd data-i18n="edu.langv">Tamil (native), English (fluent)</dd></div>
       </dl>
     </section>
 
@@ -445,8 +488,8 @@
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="contact-inner">
         <div class="contact-copy">
-          <h2 id="contact-title">Have something to build?</h2>
-          <p>If you have CAD data, sensor feeds or a training problem that needs a real-time 3D answer, send me a short note.</p>
+          <h2 id="contact-title" data-i18n="ct.h">Have something to build?</h2>
+          <p data-i18n="ct.p">If you have CAD data, sensor feeds or a training problem that needs a real-time 3D answer, send me a short note.</p>
           <a class="contact-mail" href="mailto:praveenunitydev@gmail.com">praveenunitydev@gmail.com</a>
         </div>
         <dl class="contact-card">
@@ -463,16 +506,16 @@
               PraveenUnitydev</a></dd>
           </div>
           <div>
-            <dt>Phone</dt>
+            <dt data-i18n="ct.phone">Phone</dt>
             <dd><a href="tel:+918248660962">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4H9L11 9L8.5 10.5C9.5 12.5 11.5 14.5 13.5 15.5L15 13L20 15V19C20 19.6 19.5 20 19 20C10.7 19.5 4.5 13.3 4 5C4 4.5 4.4 4 5 4Z"/></svg>
               +91 82486 60962</a></dd>
           </div>
           <div>
-            <dt>Based in</dt>
+            <dt data-i18n="tb.based">Based in</dt>
             <dd><span class="loc">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C12 21 5 14.5 5 9.5A7 7 0 0 1 19 9.5C19 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
-              Chennai, India</span></dd>
+              <span data-i18n="tb.basedv">Chennai, India</span></span></dd>
           </div>
         </dl>
       </div>
@@ -481,11 +524,13 @@
 
   <footer class="foot">
     <p>© 2026 Praveen Krishna</p>
-    <p>XR and digital twin engineer, Chennai</p>
+    <p data-i18n="foot.r">XR and digital twin engineer, Chennai</p>
   </footer>
 
   <script src="js/vendor/three.min.js"></script>
-  <script src="js/hero-scene.js"></script>
+  <script src="js/translations.js?v=1"></script>
+  <script src="js/i18n.js?v=1"></script>
+  <script src="js/hero-scene.js?v=3"></script>
   <script src="js/ui.js"></script>
 </body>
 </html>

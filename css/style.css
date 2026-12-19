@@ -85,7 +85,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.1
 .nav {
   position: fixed; inset: 0 0 auto 0; z-index: 100;
   height: var(--nav-h);
-  display: flex; align-items: center; gap: 28px;
+  display: flex; align-items: center; gap: 12px;
   padding: 0 max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
   background: rgba(232, 236, 240, .92);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -97,7 +97,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.1
   font-size: .98rem; letter-spacing: -.005em; text-decoration: none;
   margin-right: auto;
 }
-.brand-mark { width: 24px; height: 24px; }
+.brand-mark { width: 28px; height: 28px; flex: none; }
 .nav-links { display: none; gap: 30px; }
 .nav-links a {
   font-size: .94rem; text-decoration: none; color: var(--pencil);
@@ -108,6 +108,32 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.1
 .nav-links a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--red); }
 .status { display: none; align-items: center; gap: 8px; font-size: .88rem; color: var(--pencil); }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+/* language switcher */
+.lang { position: relative; }
+.lang-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px;
+  background: none; border: 1px solid transparent; color: var(--pencil);
+  font: inherit; font-size: .88rem; font-weight: 500; letter-spacing: .02em; cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+.lang-btn:hover, .lang-btn[aria-expanded="true"] { color: var(--ink); border-color: var(--rule); }
+.lang-globe { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.lang-caret { width: 9px; height: 6px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .15s; }
+.lang-btn[aria-expanded="true"] .lang-caret { transform: rotate(180deg); }
+.lang-list {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 120;
+  min-width: 168px; list-style: none; padding: 4px 0;
+  background: var(--sheet); border: 1px solid var(--ink);
+}
+.lang-list[hidden] { display: none; }
+.lang-list button {
+  display: block; width: 100%; text-align: left; padding: 11px 16px 11px 13px;
+  background: none; border: 0; border-left: 3px solid transparent;
+  font: inherit; font-size: .98rem; color: var(--ink); cursor: pointer;
+}
+.lang-list button:hover { background: var(--film); }
+.lang-list button[aria-current="true"] { border-left-color: var(--red); font-weight: 650; }
 
 .menu-btn {
   width: 44px; height: 44px; margin-right: -10px;
@@ -159,7 +185,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.1
 .btn-line:hover { background: var(--ink); color: var(--film); }
 
 .stage-wrap { margin-top: 8px; }
-.stage { position: relative; height: clamp(300px, 80vw, 460px); }
+.stage { position: relative; height: clamp(300px, 80vw, 460px); touch-action: pan-y; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .stage.no-gl::after { content: ''; position: absolute; inset: 0; border: 1px dashed var(--rule); }
 .vlabel {
@@ -353,9 +379,8 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.1
 @media (min-width: 900px) {
   :root { --nav-h: 68px; }
   .nav-links { display: flex; }
-  .status { display: flex; }
   .menu-btn, .drawer { display: none !important; }
-  .nav { gap: 40px; }
+  .nav { gap: 32px; }
   .brand { margin-right: 0; }
   .nav-links { margin-left: auto; }
 
@@ -375,6 +400,11 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.1
 
   .job { grid-template-columns: 340px 1fr; gap: 48px; padding: 36px 0; }
   .job:first-child { padding-top: 0; }
+}
+
+@media (min-width: 1100px) {
+  .status { display: flex; }
+  .nav { gap: 40px; }
 }
 
 @media (min-width: 1000px) {
@@ -408,3 +438,39 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.1
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ── Languages ─────────────────────────────────────── */
+/* Japanese and Chinese use system CJK fonts; Latin letters stay in the site fonts. */
+html[lang="ja"] {
+  --display: 'Archivo', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', 'Noto Sans CJK JP', 'Meiryo', sans-serif;
+  --body:    'Plex Sans', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', 'Noto Sans CJK JP', 'Meiryo', sans-serif;
+  --mono:    'Plex Mono', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', 'Noto Sans CJK JP', 'Meiryo', ui-monospace, monospace;
+}
+html[lang^="zh"] {
+  --display: 'Archivo', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif;
+  --body:    'Plex Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif;
+  --mono:    'Plex Mono', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC', 'Noto Sans CJK SC', ui-monospace, monospace;
+}
+html[lang="ja"] body { line-break: strict; overflow-wrap: anywhere; }
+html[lang="ja"] :is(h2, h3, h4, .drawer a, .contact-copy h2),
+html[lang^="zh"] :is(h2, h3, h4, .drawer a, .contact-copy h2) { letter-spacing: 0; line-height: 1.3; }
+html[lang="ja"] .contact-copy h2, html[lang^="zh"] .contact-copy h2 { max-width: 12em; font-weight: 700; }
+html[lang="ja"] .hero-lede, html[lang^="zh"] .hero-lede { max-width: 26em; line-height: 1.7; }
+html[lang="ja"] :is(p, li, dd), html[lang^="zh"] :is(p, li, dd) { line-height: 1.75; }
+html[lang="ja"] .dim p, html[lang^="zh"] .dim p { max-width: 36em; }
+html[lang="ja"] .sheet-body p, html[lang^="zh"] .sheet-body p { max-width: 36em; }
+html[lang="ja"] .job li, html[lang^="zh"] .job li { max-width: 40em; }
+html[lang="ja"] .spec dd, html[lang^="zh"] .spec dd { max-width: 42em; }
+
+/* German and French run longer: hyphenate running text only (names and headings stay whole). */
+html[lang="de"] :is(.hero-lede, .dim p, .sheet-body p, .games li p, .contact-copy p),
+html[lang="fr"] :is(.hero-lede, .dim p, .sheet-body p, .games li p, .contact-copy p) { hyphens: auto; }
+html[lang="de"] body, html[lang="fr"] body { overflow-wrap: break-word; }
+
+/* Narrow cells must never push the page wider, whatever the language. */
+.titleblock dd, .tb dd { overflow-wrap: anywhere; }
+
+/* Japanese: break lines between phrases rather than mid-word where the browser can. */
+html[lang="ja"] :is(p, li, dd, h2, h3) { word-break: auto-phrase; overflow-wrap: anywhere; }
+.contact-copy h2 { text-wrap: balance; }
+html[lang="ja"] .contact-copy h2, html[lang^="zh"] .contact-copy h2 { font-size: clamp(2rem, 5.6vw, 3.6rem); }
