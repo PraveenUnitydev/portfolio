@@ -7,6 +7,9 @@ index.html          all content
 css/style.css       design tokens at the top, then components
 js/hero-scene.js    the wireframe scene in the hero: vehicle, factory, robot arm, maths surface, headset, controller (three.js, no model files)
 js/ui.js            mobile menu and current-section highlight
+js/i18n.js          language switcher: English, German, Japanese, Chinese, French
+js/translations.js  the non-English text, keyed by the data-i18n attributes in index.html
+favicon.svg         the PK mark, also used (inline) in the nav
 js/vendor/          three.js r128, self-hosted
 fonts/              Archivo, IBM Plex Sans, IBM Plex Mono (self-hosted)
 ```
