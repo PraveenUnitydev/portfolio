@@ -620,19 +620,29 @@
   }
 
   var target = new T.Vector3(0.1, -0.1, -0.1);
-  var pointer = 0;
+  var pointer = 0;         // eased value the camera uses
+  var pointerTarget = 0;   // where the cursor or finger actually is, -1 to 1
   var tmp = new T.Vector3();
   var T0 = 3.2;
+  var clock = T0;          // animation time in seconds; only advances while drawing
+  var lastNow = 0;
   var lastSample = -1;
 
   // pre-fill the arm's trace so the path is visible from the first frame
   for (var pi = -TRACE_N; pi < 0; pi++) updateRobot(T0 + pi * 0.05, true);
 
   function draw(now) {
-    var t = reduceMotion ? T0 : T0 + now * 0.001;
+    // Time comes from the frames actually drawn, capped per frame, so pausing
+    // (scrolled away, tab hidden) never makes the scene jump when it resumes.
+    var dt = lastNow ? Math.min(0.05, Math.max(0, (now - lastNow) / 1000)) : 0;
+    lastNow = now;
+    if (!reduceMotion) clock += dt;
+    var t = clock;
+    // Ease toward the pointer so entering, moving and leaving never snaps.
+    pointer += (pointerTarget - pointer) * (1 - Math.exp(-dt * 3));
     var aspect = W / Hh;
     var dist = Math.max(24 / Math.max(0.95, aspect), 17.4);
-    var az = 0.62 + (reduceMotion ? 0 : Math.sin(now * 0.00017) * 0.08) + pointer * 0.1;
+    var az = 0.62 + (reduceMotion ? 0 : Math.sin(t * 0.17) * 0.08) + pointer * 0.1;
     var el = 0.5;
     camera.position.set(
       target.x + dist * Math.cos(el) * Math.sin(az),
@@ -677,7 +687,7 @@
   }
   function start() {
     if (reduceMotion || running || !visible || document.hidden) return;
-    running = true; raf = requestAnimationFrame(loop);
+    running = true; lastNow = 0; raf = requestAnimationFrame(loop);
   }
   function stop() { running = false; cancelAnimationFrame(raf); }
 
@@ -689,11 +699,16 @@
   }
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
   window.addEventListener('resize', resize);
-  stage.addEventListener('pointermove', function (e) {
-    var r = stage.getBoundingClientRect();
-    pointer = ((e.clientX - r.left) / r.width) * 2 - 1;
-  });
-  stage.addEventListener('pointerleave', function () { pointer = 0; });
+  if (!reduceMotion) {
+    stage.addEventListener('pointermove', function (e) {
+      var r = stage.getBoundingClientRect();
+      pointerTarget = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+    });
+    var release = function () { pointerTarget = 0; };
+    stage.addEventListener('pointerleave', release);
+    stage.addEventListener('pointercancel', release);
+    stage.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') release(); });
+  }
 
   resize();
   start();
