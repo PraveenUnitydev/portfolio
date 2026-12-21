@@ -37,7 +37,7 @@
       if (lang !== 'en') { h.className += ' i18n-pending'; setTimeout(function () { h.className = h.className.replace(' i18n-pending', ''); }, 2500); }
     }());
   </script>
-  <link rel="stylesheet" href="css/style.css?v=27">
+  <link rel="stylesheet" href="css/style.css?v=28">
 </head>
 <body>
   <a class="skip" href="#work" data-i18n="skip">Skip to work</a>
@@ -96,7 +96,7 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title"><span>Praveen</span> <span>Krishna</span></h1>
-          <p class="hero-lede" data-i18n="hero.lede">I'm an XR and digital twin engineer. For more than six years I've built real-time 3D software that engineers, factory teams and trainees rely on, for clients from Mercedes-Benz and Daimler to ONGC and the Government of Tamil Nadu.</p>
+          <p class="hero-lede" data-i18n="hero.lede">I'm an XR and digital twin engineer. For more than six years I've built real-time 3D software that engineers, factory teams and trainees rely on, for clients in automotive, manufacturing, energy, pharma and government education programmes.</p>
           <div class="hero-cta">
             <a class="btn btn-solid" href="#work" data-i18n="hero.cta1">See my work</a>
             <a class="btn btn-line" href="#contact" data-i18n="hero.cta2">Get in touch</a>
@@ -114,7 +114,7 @@
         <div><dt data-i18n="tb.based">Based in</dt><dd data-i18n="tb.basedv">Chennai, India</dd></div>
         <div><dt data-i18n="tb.now">Now</dt><dd data-i18n="tb.nowv">Senior Engineer, Advanced Vehicle Architecture, Mahindra &amp; Mahindra</dd></div>
         <div><dt data-i18n="tb.exp">Experience</dt><dd data-i18n="tb.expv">6+ years in XR and real-time 3D</dd></div>
-        <div><dt data-i18n="tb.del">Delivered</dt><dd data-i18n="tb.delv">35+ enterprise XR and digital twin apps</dd></div>
+        <div><dt data-i18n="tb.del">Delivered</dt><dd data-i18n="tb.delv">35+ enterprise XR and digital twin projects</dd></div>
       </dl>
     </section>
 
@@ -369,22 +369,28 @@
           <li>
             <h4>SUMO SLAM</h4>
             <p data-i18n="g1.p">Online multiplayer physics party game with room codes.</p>
-            <span data-i18n="g1.s">In development, demo on itch.io</span>
-          </li>
-          <li>
-            <h4>Lights Out</h4>
-            <p data-i18n="g2.p">Party game for up to 10 Android players on local Wi-Fi, built in Unity 6 with Netcode.</p>
-            <a href="https://github.com/PraveenUnitydev/LightsOut" target="_blank" rel="noopener" data-i18n="g2.a">Source on GitHub</a>
+            <div class="g-foot"><span data-i18n="g1.s">In development, demo on itch.io</span></div>
           </li>
           <li>
             <h4>Flyfar</h4>
             <p data-i18n="g3.p">Mobile game with more than 5,000 downloads on Google Play.</p>
-            <span data-i18n="st.rel">Released</span>
+            <div class="g-foot"><span data-i18n="st.rel">Released</span></div>
           </li>
           <li>
             <h4>Promise</h4>
             <p data-i18n="g4.p">A narrative puzzle platformer.</p>
-            <span data-i18n="st.dev">In development</span>
+            <div class="g-foot">
+              <span data-i18n="st.dev">In development</span>
+              <a href="https://youtu.be/YNSHhgcCzkc" target="_blank" rel="noopener" data-i18n="g.trailer">Watch the trailer</a>
+            </div>
+          </li>
+          <li>
+            <h4>Nightmare</h4>
+            <p data-i18n="g5.p">A dark, atmospheric 2D puzzle-adventure platformer with a subtle story.</p>
+            <div class="g-foot">
+              <span data-i18n="g5.s">Prototype, 2020</span>
+              <a href="https://youtu.be/03IIQ68PFpo" target="_blank" rel="noopener" data-i18n="g.trailer">Watch the trailer</a>
+            </div>
           </li>
         </ul>
       </div>
@@ -528,7 +534,7 @@
   </footer>
 
   <script src="js/vendor/three.min.js"></script>
-  <script src="js/translations.js?v=4"></script>
+  <script src="js/translations.js?v=5"></script>
   <script src="js/i18n.js?v=1"></script>
   <script src="js/hero-scene.js?v=3"></script>
   <script src="js/ui.js"></script>
