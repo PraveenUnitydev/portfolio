@@ -294,7 +294,8 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.1
 .games li { display: flex; flex-direction: column; align-items: flex-start; padding: 16px 0 22px; border-top: 1px solid var(--ink); }
 .games h4 { font-stretch: 106%; font-size: 1.1rem; font-weight: 700; }
 .games li p { margin-top: 6px; color: var(--pencil); font-size: .96rem; line-height: 1.5; }
-.games li span, .games li a { margin-top: auto; padding-top: 12px; font-size: .86rem; font-weight: 500; }
+.g-foot { margin-top: auto; padding-top: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.games li span, .games li a { font-size: .86rem; font-weight: 500; }
 .games li span { color: var(--pencil); }
 .games li a { color: var(--ink); text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .games li a:hover { color: var(--red); }
@@ -382,6 +383,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.1
   .art { height: clamp(220px, 30vw, 300px); }
 
   .games ul { grid-template-columns: 1fr 1fr; }
+  .g-foot { min-height: 4.2rem; }
   .foot { grid-template-columns: auto auto; justify-content: space-between; }
 }
 
